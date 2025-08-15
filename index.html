@@ -1,0 +1,462 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DARK WEB RAIDERS - Full Screen DP Tool</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 50%, #0f3460 100%);
+            color: #e6e6e6;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+        
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        
+        /* Header Styles */
+        header {
+            padding: 20px 0;
+            text-align: center;
+            border-bottom: 1px solid #2d46b9;
+            background: rgba(10, 15, 35, 0.8);
+            position: relative;
+            z-index: 10;
+        }
+        
+        .logo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 15px;
+        }
+        
+        .logo-icon {
+            font-size: 36px;
+            color: #ff2a6d;
+            text-shadow: 0 0 10px rgba(255, 42, 109, 0.7);
+        }
+        
+        .logo-text {
+            font-size: 28px;
+            font-weight: 800;
+            background: linear-gradient(45deg, #ff2a6d, #05d9e8);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 10px rgba(5, 217, 232, 0.2);
+        }
+        
+        .tagline {
+            font-size: 16px;
+            margin-top: 5px;
+            color: #05d9e8;
+            letter-spacing: 2px;
+        }
+        
+        /* Main Content */
+        .main-content {
+            padding: 40px 0;
+            text-align: center;
+            min-height: 80vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .tool-title {
+            font-size: 42px;
+            margin-bottom: 20px;
+            text-transform: uppercase;
+            letter-spacing: 3px;
+            background: linear-gradient(45deg, #ff2a6d, #d16ba5);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            text-shadow: 0 0 15px rgba(209, 107, 165, 0.4);
+        }
+        
+        .tool-description {
+            font-size: 18px;
+            max-width: 800px;
+            margin: 0 auto 40px;
+            line-height: 1.6;
+            color: #a9b7c6;
+        }
+        
+        /* Login Form Styles */
+        .login-container {
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 15px;
+            padding: 40px;
+            max-width: 450px;
+            margin: 0 auto;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.5);
+            border: 1px solid #2d46b9;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .login-container::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, rgba(45, 70, 185, 0.1) 0%, rgba(15, 23, 42, 0) 70%);
+            z-index: 0;
+        }
+        
+        .login-title {
+            font-size: 24px;
+            margin-bottom: 25px;
+            color: #05d9e8;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .input-group {
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .input-group label {
+            display: block;
+            text-align: left;
+            margin-bottom: 8px;
+            color: #a9b7c6;
+        }
+        
+        .input-group input {
+            width: 100%;
+            padding: 14px 15px;
+            background: rgba(25, 35, 60, 0.8);
+            border: 1px solid #2d46b9;
+            border-radius: 8px;
+            color: white;
+            font-size: 16px;
+            transition: all 0.3s ease;
+        }
+        
+        .input-group input:focus {
+            outline: none;
+            border-color: #05d9e8;
+            box-shadow: 0 0 10px rgba(5, 217, 232, 0.3);
+        }
+        
+        .login-btn {
+            width: 100%;
+            padding: 14px;
+            background: linear-gradient(45deg, #ff2a6d, #d16ba5);
+            border: none;
+            border-radius: 8px;
+            color: white;
+            font-size: 18px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            margin-top: 10px;
+            position: relative;
+            z-index: 1;
+        }
+        
+        .login-btn:hover {
+            background: linear-gradient(45deg, #d16ba5, #ff2a6d);
+            box-shadow: 0 0 15px rgba(255, 42, 109, 0.5);
+            transform: translateY(-2px);
+        }
+        
+        /* Popup Styles */
+        .popup-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.9);
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            z-index: 1000;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s ease;
+        }
+        
+        .popup-overlay.active {
+            opacity: 1;
+            visibility: visible;
+        }
+        
+        .popup-content {
+            background: linear-gradient(135deg, #1a1a2e 0%, #0f3460 100%);
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+            padding: 30px;
+            text-align: center;
+            box-shadow: 0 0 50px rgba(255, 42, 109, 0.4);
+            border: 2px solid #ff2a6d;
+            position: relative;
+            transform: scale(0.8);
+            transition: all 0.5s ease;
+        }
+        
+        .popup-overlay.active .popup-content {
+            transform: scale(1);
+        }
+        
+        .popup-header {
+            margin-bottom: 20px;
+        }
+        
+        .popup-title {
+            font-size: 28px;
+            color: #ff2a6d;
+            text-transform: uppercase;
+            margin-bottom: 10px;
+            letter-spacing: 2px;
+        }
+        
+        .popup-subtitle {
+            font-size: 16px;
+            color: #05d9e8;
+            margin-bottom: 5px;
+        }
+        
+        .popup-credits {
+            color: #a9b7c6;
+            font-size: 14px;
+            margin-bottom: 25px;
+        }
+        
+        .popup-buttons {
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            margin: 30px 0;
+        }
+        
+        .whatsapp-btn {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            padding: 15px;
+            border-radius: 8px;
+            font-size: 18px;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+        }
+        
+        .whatsapp-btn i {
+            font-size: 24px;
+        }
+        
+        .channel-btn {
+            background: linear-gradient(45deg, #25D366, #128C7E);
+            color: white;
+        }
+        
+        .group-btn {
+            background: linear-gradient(45deg, #075E54, #128C7E);
+            color: white;
+        }
+        
+        .whatsapp-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .countdown {
+            color: #a9b7c6;
+            font-size: 14px;
+            margin-top: 20px;
+        }
+        
+        /* Footer Styles */
+        footer {
+            text-align: center;
+            padding: 20px;
+            border-top: 1px solid #2d46b9;
+            background: rgba(10, 15, 35, 0.8);
+            margin-top: auto;
+        }
+        
+        .footer-text {
+            color: #a9b7c6;
+            font-size: 14px;
+        }
+        
+        /* Animation */
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+            100% { transform: scale(1); }
+        }
+        
+        .pulse {
+            animation: pulse 2s infinite;
+        }
+        
+        /* Responsive */
+        @media (max-width: 768px) {
+            .tool-title {
+                font-size: 32px;
+            }
+            
+            .login-container {
+                padding: 30px 20px;
+            }
+            
+            .popup-content {
+                padding: 25px 15px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Popup Overlay -->
+    <div class="popup-overlay" id="popupOverlay">
+        <div class="popup-content">
+            <div class="popup-header">
+                <h2 class="popup-title">DARK WEB RAIDERS</h2>
+                <p class="popup-subtitle">FULL SCREEN DP TOOL</p>
+                <p class="popup-credits">THIS TOOL MAKE BY FK HACKER X SHERY</p>
+            </div>
+            
+            <div class="popup-buttons">
+                <a href="https://whatsapp.com/channel/0029Vb3SOvACMY0N5PlQOO3G" class="whatsapp-btn channel-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp Channel
+                </a>
+                
+                <a href="https://chat.whatsapp.com/DO6nSWoz7ZbChnxHwRmv5S?mode=ac_t" class="whatsapp-btn group-btn" target="_blank">
+                    <i class="fab fa-whatsapp"></i>
+                    WhatsApp Group
+                </a>
+            </div>
+            
+            <div class="countdown" id="countdown">
+                Closing in <span id="timer">5</span> seconds...
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">
+                <div class="logo-icon">
+                    <i class="fas fa-user-secret"></i>
+                </div>
+                <div>
+                    <div class="logo-text">DARK WEB RAIDERS</div>
+                    <div class="tagline">Full Screen DP Tool</div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <h1 class="tool-title">Professional DP Tool BY FK HACKER</h1>
+            
+            <p class="tool-description">
+                Create stunning full-screen display pictures with our advanced DP Tool. 
+                Designed for social media platforms, gaming profiles, and professional accounts. 
+                Customize with hundreds of effects, filters, and editing tools.
+            </p>
+            
+            <div class="login-container">
+                <h2 class="login-title">Login to Access Tool</h2>
+                
+                <form id="loginForm">
+                    <div class="input-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" placeholder="Enter your email" required>
+                    </div>
+                    
+                    <div class="input-group">
+                        <label for="password">Password</label>
+                        <input type="password" id="password" placeholder="Enter your password" required>
+                    </div>
+                    
+                    <button type="submit" class="login-btn pulse">Login to Dashboard</button>
+                </form>
+            </div>
+        </main>
+    </div>
+
+    <!-- Footer -->
+    <footer>
+        <p class="footer-text">© 2025 DARK WEB RAIDERS - Full Screen DP Tool.. Created by FK Hacker X Shery</p>
+    </footer>
+
+    <script>
+        // Popup functionality
+        document.addEventListener('DOMContentLoaded', function() {
+            const popupOverlay = document.getElementById('popupOverlay');
+            const countdownElement = document.getElementById('timer');
+            let countdownValue = 5;
+            
+            // Show popup after 5 seconds
+            setTimeout(() => {
+                popupOverlay.classList.add('active');
+                
+                // Start countdown for popup closing
+                const countdownInterval = setInterval(() => {
+                    countdownValue--;
+                    countdownElement.textContent = countdownValue;
+                    
+                    if (countdownValue <= 0) {
+                        clearInterval(countdownInterval);
+                        popupOverlay.classList.remove('active');
+                    }
+                }, 1000);
+                
+                // Close popup after 5 seconds
+                setTimeout(() => {
+                    popupOverlay.classList.remove('active');
+                }, 5000);
+            }, 5000);
+            
+            // Fake login functionality
+            const loginForm = document.getElementById('loginForm');
+            loginForm.addEventListener('submit', function(e) {
+                e.preventDefault();
+                
+                // Get input values
+                const email = document.getElementById('email').value;
+                const password = document.getElementById('password').value;
+                
+                // Fake validation (accepts any input)
+                if(email && password) {
+                    // Show loading effect
+                    const loginBtn = document.querySelector('.login-btn');
+                    loginBtn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Accessing Dashboard...';
+                    loginBtn.disabled = true;
+                    
+                    // Redirect after 2 seconds
+                    setTimeout(() => {
+                        window.location.href = 'https://0vhlizc3x01l.manus.space/';
+                    }, 2000);
+                }
+            });
+        });
+    </script>
+</body>
+</html>
